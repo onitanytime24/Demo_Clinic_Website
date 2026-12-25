@@ -8,14 +8,110 @@ document.addEventListener('DOMContentLoaded', () => {
     window.lucide.createIcons();
   }
 
-  // Initialize AOS animations if loaded (disabled on mobile for 60fps scroll)
-  if (window.AOS) {
+  // Initialize AOS animations if loaded (disabled on mobile or reduced-motion)
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDesktop = window.innerWidth >= 768;
+
+  if (window.AOS && !window.gsap) {
     window.AOS.init({
       duration: 600,
       once: true,
       offset: 40,
       easing: 'ease-out-cubic',
-      disable: () => window.innerWidth < 768
+      disable: () => !isDesktop || prefersReduced
+    });
+  }
+
+  // Antigravity GSAP Spatial Motion & ScrollTrigger (Desktop + Reduced-Motion safe)
+  if (window.gsap && !prefersReduced && isDesktop) {
+    if (window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+    }
+
+    // Hero spatial entrance
+    const heroItems = document.querySelectorAll('.hero .badge, .hero-title, .hero-desc, .hero-cta, .hero-metrics > div');
+    if (heroItems.length) {
+      window.gsap.from(heroItems, {
+        y: 22,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
+    }
+
+    const heroCard = document.querySelector('.bento-hero-card');
+    if (heroCard) {
+      window.gsap.from(heroCard, {
+        y: 28,
+        rotationX: 6,
+        opacity: 0,
+        duration: 0.85,
+        delay: 0.15,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
+    }
+
+    // Parallax on ambient liquid orbs
+    if (window.ScrollTrigger) {
+      document.querySelectorAll('.liquid-orb').forEach((orb, idx) => {
+        window.gsap.to(orb, {
+          yPercent: idx % 2 === 0 ? 22 : -18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      });
+
+      // Staggered card grid entrances (0.1s domino drop-in, never locks opacity:0)
+      document.querySelectorAll('.grid-3, .grid-4, .grid-2, .bento-grid').forEach((grid) => {
+        const cards = grid.querySelectorAll('.card');
+        if (!cards.length) return;
+        window.gsap.from(cards, {
+          y: 22,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 95%',
+            once: true
+          }
+        });
+      });
+      window.ScrollTrigger.refresh();
+    }
+  }
+
+  // Interactive 3D Spatial Tilt & Specular Glass Glare on Pointer Hover (Desktop)
+  if (!prefersReduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.bento-hero-card, .card').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        el.style.setProperty('--gx', `${(x / rect.width) * 100}%`);
+        el.style.setProperty('--gy', `${(y / rect.height) * 100}%`);
+
+        if (el.classList.contains('bento-hero-card')) {
+          const rx = ((y / rect.height) - 0.5) * -6;
+          const ry = ((x / rect.width) - 0.5) * 6;
+          el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        }
+      });
+
+      el.addEventListener('mouseleave', () => {
+        if (el.classList.contains('bento-hero-card')) {
+          el.style.transform = '';
+        }
+      });
     });
   }
 
