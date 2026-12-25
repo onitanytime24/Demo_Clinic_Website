@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services &amp; Transparent Prices | CarePulse Clinic</title>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-group">
+        <span class="top-bar-item"><i data-lucide="map-pin"></i> 420 Oakridge Medical Ave, Suite 100</span>
+        <span class="top-bar-item"><i data-lucide="clock"></i> Mon–Sat: 7:30 AM – 8:00 PM | Urgent Care 24/7</span>
+      </div>
+      <div class="top-bar-group">
+        <span class="top-bar-item"><i data-lucide="phone"></i> (555) 800-CARE</span>
+        <span class="emergency-pill">24/7 ER: (555) 911-2400</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon"><i data-lucide="heart-pulse"></i></div>
+        <span>CarePulse<small>Family Clinic &amp; Hospital</small></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html" class="active">Services &amp; Prices</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm" data-portal-btn><i data-lucide="stethoscope"></i> Doctor Login</a>
+        <button class="btn btn-primary btn-sm" onclick="openBookingModal()"><i data-lucide="calendar-plus"></i> Book Visit</button>
+        <button class="mobile-toggle" id="mobileToggle"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container page-hero-content" data-aos="fade-up">
+      <span class="badge" style="background:rgba(255,255,255,0.12); color:#c7d2fe;">No Hidden Fees • Insurance &amp; Self-Pay</span>
+      <h1>Medical Services &amp; Pricing</h1>
+      <p>Filter by department or search for any consultation, lab panel, or imaging procedure.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-pills" id="categoryPills"></div>
+        <div style="min-width:260px;">
+          <input type="search" id="serviceSearch" class="form-control" placeholder="Search service or doctor..." />
+        </div>
+      </div>
+
+      <div class="grid-3" id="servicesGrid"></div>
+
+      <div class="card" style="margin-top:48px; background:linear-gradient(135deg, #eef2ff 0%, #ffffff 100%); border-color:var(--primary-border);">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+          <div>
+            <h3>Insurance &amp; Self-Pay Policy</h3>
+            <p style="color:var(--ink-muted); margin-top:6px;">
+              We accept BlueCross, Aetna, Cigna, UnitedHealthcare, and Medicare. Self-pay patients receive the exact flat rates listed above.
+            </p>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Ask Billing Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026 CarePulse Family Clinic &amp; Hospital.</span>
+        <div style="display:flex; gap:18px;">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="login.html">Doctor Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3>Book an Appointment</h3>
+          <small style="color:var(--ink-subtle);">Select your preferred date and time</small>
+        </div>
+        <button class="modal-close" onclick="closeBookingModal()"><i data-lucide="x"></i></button>
+      </div>
+      <form onsubmit="handleBookingSubmit(event)" class="form-grid">
+        <div class="form-group">
+          <label>Patient Full Name *</label>
+          <input type="text" name="patientName" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" name="phone" class="form-control" required />
+        </div>
+        <div class="form-group full">
+          <label>Service *</label>
+          <select name="service" id="bookService" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="date" name="date" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Preferred Time *</label>
+          <select name="time" class="form-control">
+            <option>09:00 AM</option>
+            <option>10:30 AM</option>
+            <option>12:00 PM</option>
+            <option>02:30 PM</option>
+            <option>04:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Notes</label>
+          <textarea name="notes" rows="2" class="form-control"></textarea>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Confirm Appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const categories = ['All', ...new Set(SERVICES_CATALOG.map(s => s.category))];
+      let activeCategory = 'All';
+      let searchTerm = '';
+
+      const pillsWrap = document.getElementById('categoryPills');
+      const grid = document.getElementById('servicesGrid');
+      const searchInput = document.getElementById('serviceSearch');
+      const select = document.getElementById('bookService');
+
+      if (select) {
+        select.innerHTML = SERVICES_CATALOG.map(s => `<option value="${s.name}">${s.name} (\$${s.price})</option>`).join('');
+      }
+
+      function renderPills() {
+        pillsWrap.innerHTML = categories.map(cat => `
+          <button class="pill-btn ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">${cat}</button>
+        `).join('');
+        pillsWrap.querySelectorAll('.pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            renderPills();
+            renderServices();
+          });
+        });
+      }
+
+      function renderServices() {
+        const filtered = SERVICES_CATALOG.filter(s => {
+          const matchCat = activeCategory === 'All' || s.category === activeCategory;
+          const matchText = !searchTerm ||
+            s.name.toLowerCase().includes(searchTerm) ||
+            s.description.toLowerCase().includes(searchTerm) ||
+            s.doctor.toLowerCase().includes(searchTerm);
+          return matchCat && matchText;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:44px;"><h3>No matching services found</h3><p style="color:var(--ink-muted);">Try another keyword or reset category filter.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(s => `
+          <div class="card service-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span class="badge badge-primary">${s.category}</span>
+                <span style="font-size:0.8rem; color:var(--ink-subtle);">${s.duration}</span>
+              </div>
+              <h3 style="font-size:1.15rem; margin-bottom:8px;">${s.name}</h3>
+              <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:12px;">${s.description}</p>
+              <div style="font-size:0.82rem; color:var(--ink-subtle);"><strong>Specialist:</strong> ${s.doctor}</div>
+            </div>
+            <div class="service-price-row">
+              <div class="price-tag">\$${s.price} <small>flat fee</small></div>
+              <button class="btn btn-primary btn-sm" onclick="openBookingModal('${s.name.replace(/'/g, "\\'")}')">Book Now</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        searchTerm = e.target.value.trim().toLowerCase();
+        renderServices();
+      });
+
+      renderPills();
+      renderServices();
+    });
+  </script>
+</body>
+</html>

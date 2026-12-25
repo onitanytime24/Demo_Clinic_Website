@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us &amp; Medical Team | CarePulse Clinic</title>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-group">
+        <span class="top-bar-item"><i data-lucide="map-pin"></i> 420 Oakridge Medical Ave, Suite 100</span>
+        <span class="top-bar-item"><i data-lucide="clock"></i> Mon–Sat: 7:30 AM – 8:00 PM | Urgent Care 24/7</span>
+      </div>
+      <div class="top-bar-group">
+        <span class="top-bar-item"><i data-lucide="phone"></i> (555) 800-CARE</span>
+        <span class="emergency-pill">24/7 ER: (555) 911-2400</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon"><i data-lucide="heart-pulse"></i></div>
+        <span>CarePulse<small>Family Clinic &amp; Hospital</small></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="services.html">Services &amp; Prices</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm" data-portal-btn><i data-lucide="stethoscope"></i> Doctor Login</a>
+        <a href="services.html" class="btn btn-primary btn-sm"><i data-lucide="calendar-plus"></i> Book Visit</a>
+        <button class="mobile-toggle" id="mobileToggle"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container page-hero-content" data-aos="fade-up">
+      <span class="badge" style="background:rgba(255,255,255,0.12); color:#c7d2fe;">Established 2016 • Community Hospital</span>
+      <h1>Healthcare Designed for Real People.</h1>
+      <p>CarePulse was founded by local physicians who wanted a calmer, faster, and more transparent hospital where every family feels genuinely cared for.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card" data-aos="fade-up">
+        <div class="icon-box"><i data-lucide="compass"></i></div>
+        <h3>Our Mission</h3>
+        <p style="color:var(--ink-muted); margin-top:10px;">
+          Deliver modern primary care, same-day diagnostics, and 24-hour urgent stabilization with upfront flat-rate pricing and zero administrative friction.
+        </p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <div class="icon-box mint"><i data-lucide="sparkles"></i></div>
+        <h3>Our 24-Bed Facility</h3>
+        <p style="color:var(--ink-muted); margin-top:10px;">
+          Equipped with 6 private outpatient consultation suites, an in-house clinical pathology lab, digital X-ray &amp; 2D Echo imaging, a pediatric wing, and 24 observation beds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm section-alt">
+    <div class="container grid-4" style="text-align:center;">
+      <div>
+        <strong style="font-size:2.2rem; font-family:var(--font-heading); color:var(--primary);" data-count="24">0</strong>
+        <p style="color:var(--ink-muted);">Observation &amp; ER Beds</p>
+      </div>
+      <div>
+        <strong style="font-size:2.2rem; font-family:var(--font-heading); color:var(--primary);" data-count="12">0</strong>
+        <p style="color:var(--ink-muted);">Board-Certified Doctors</p>
+      </div>
+      <div>
+        <strong style="font-size:2.2rem; font-family:var(--font-heading); color:var(--primary);" data-count="18500" data-suffix="+">0</strong>
+        <p style="color:var(--ink-muted);">Annual Patient Visits</p>
+      </div>
+      <div>
+        <strong style="font-size:2.2rem; font-family:var(--font-heading); color:var(--primary);" data-count="10">0</strong>
+        <p style="color:var(--ink-muted);">Years Serving Oakridge</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="badge badge-primary">Medical Leadership</span>
+        <h2>Meet Our Physicians</h2>
+        <p>Experienced specialists committed to personalized, evidence-based care.</p>
+      </div>
+      <div class="grid-2" id="doctorsGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026 CarePulse Family Clinic &amp; Hospital.</span>
+        <div style="display:flex; gap:18px;">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="login.html">Doctor Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('doctorsGrid');
+      if (grid) {
+        grid.innerHTML = DOCTORS_LIST.map(d => `
+          <div class="card">
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:16px;">
+              <div style="width:58px; height:58px; border-radius:16px; background:var(--primary-soft); color:var(--primary); display:grid; place-items:center; font-family:var(--font-heading); font-weight:800; font-size:1.2rem;">${d.initials}</div>
+              <div>
+                <h3>${d.name}</h3>
+                <span class="badge badge-primary" style="margin-top:4px;">${d.role}</span>
+              </div>
+            </div>
+            <div style="font-size:0.9rem; color:var(--ink-muted); display:flex; flex-direction:column; gap:6px;">
+              <div><strong>Experience:</strong> ${d.experience}</div>
+              <div><strong>Training:</strong> ${d.education}</div>
+              <div><strong>Hours:</strong> ${d.availability}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

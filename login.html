@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Admin Login | CarePulse Clinic</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-visual">
+      <div>
+        <a href="index.html" class="brand" style="color:#fff;">
+          <div class="brand-icon"><i data-lucide="heart-pulse"></i></div>
+          <span>CarePulse<small style="color:#a1a1aa;">Physician Portal</small></span>
+        </a>
+      </div>
+
+      <div style="max-width:440px;">
+        <span class="badge" style="background:rgba(255,255,255,0.12); color:#c7d2fe;">EMR &amp; Clinic Analytics</span>
+        <h1 style="color:#fff; font-size:2.3rem; margin:16px 0;">Unified Care Workspace for Doctors.</h1>
+        <p style="color:#cbd5e1;">Review real-time clinic analytics, update patient vitals &amp; prescriptions, manage appointments, and consult point-of-care clinical references.</p>
+      </div>
+
+      <div style="font-size:0.85rem; color:#94a3b8;">
+        &copy; 2026 CarePulse Family Clinic &amp; Hospital • LocalStorage Demo Auth
+      </div>
+    </div>
+
+    <div class="login-form-wrap">
+      <div class="login-box">
+        <div style="margin-bottom:24px;">
+          <a href="index.html" style="font-size:0.85rem; color:var(--primary); font-weight:600; display:inline-flex; align-items:center; gap:6px; margin-bottom:14px;">
+            <i data-lucide="arrow-left" style="width:15px; height:15px;"></i> Back to Public Website
+          </a>
+          <h2>Doctor Sign In</h2>
+          <p style="color:var(--ink-muted); font-size:0.92rem;">Sign in with your clinic physician credentials.</p>
+        </div>
+
+        <div class="demo-cred-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:var(--primary-dark);">Demo Doctor Credentials</strong>
+            <button type="button" class="btn btn-primary btn-sm" id="fillDemoBtn">Auto-Fill</button>
+          </div>
+          <div><strong>Email:</strong> <code>dr.elena@carepulse.org</code></div>
+          <div><strong>Password:</strong> <code>doctor123</code></div>
+        </div>
+
+        <form id="loginForm" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="form-group">
+            <label>Physician Email</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="dr.elena@carepulse.org" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div style="position:relative;">
+              <input type="password" id="loginPass" class="form-control" placeholder="••••••••" required style="padding-right:44px;" />
+              <button type="button" id="togglePass" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--ink-subtle);">
+                <i data-lucide="eye" style="width:18px; height:18px;"></i>
+              </button>
+            </div>
+          </div>
+          <div id="loginError" style="display:none; color:var(--danger); font-size:0.86rem; font-weight:600;"></div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+            <i data-lucide="log-in"></i> Sign In to Doctor Portal
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      // Redirect if already authenticated
+      if (ClinicStore.getAuth()) {
+        window.location.href = 'admin.html';
+        return;
+      }
+
+      const emailEl = document.getElementById('loginEmail');
+      const passEl = document.getElementById('loginPass');
+      const errEl = document.getElementById('loginError');
+
+      document.getElementById('fillDemoBtn').addEventListener('click', () => {
+        emailEl.value = 'dr.elena@carepulse.org';
+        passEl.value = 'doctor123';
+      });
+
+      document.getElementById('togglePass').addEventListener('click', () => {
+        passEl.type = passEl.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = ClinicStore.login(emailEl.value, passEl.value);
+        if (res.ok) {
+          window.location.href = 'admin.html';
+        } else {
+          errEl.textContent = res.error;
+          errEl.style.display = 'block';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

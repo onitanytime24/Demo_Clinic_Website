@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarePulse Family Clinic &amp; Hospital | Modern Healthcare</title>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-group">
+        <span class="top-bar-item"><i data-lucide="map-pin"></i> 420 Oakridge Medical Ave, Suite 100</span>
+        <span class="top-bar-item"><i data-lucide="clock"></i> Mon–Sat: 7:30 AM – 8:00 PM | Urgent Care 24/7</span>
+      </div>
+      <div class="top-bar-group">
+        <span class="top-bar-item"><i data-lucide="phone"></i> (555) 800-CARE</span>
+        <span class="emergency-pill">24/7 ER: (555) 911-2400</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glass Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon"><i data-lucide="heart-pulse"></i></div>
+        <span>CarePulse<small>Family Clinic &amp; Hospital</small></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services &amp; Prices</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm" data-portal-btn>
+          <i data-lucide="stethoscope"></i> Doctor Login
+        </a>
+        <button class="btn btn-primary btn-sm" onclick="openBookingModal()">
+          <i data-lucide="calendar-plus"></i> Book Visit
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Modern Mesh Hero -->
+  <header class="hero">
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="container hero-grid">
+      <div data-aos="fade-up">
+        <span class="badge badge-primary">
+          <span class="live-dot"></span> Same-Day Appointments &amp; 24/7 ER
+        </span>
+        <h1 class="hero-title">
+          Next-Generation Care, <span>Built Around You.</span>
+        </h1>
+        <p class="hero-desc">
+          Skip the waiting room chaos. CarePulse brings board-certified physicians, instant lab diagnostics, and transparent flat-rate pricing into one modern 24-bed clinic.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" onclick="openBookingModal()">
+            <i data-lucide="calendar-check"></i> Book a Visit
+          </button>
+          <a href="services.html" class="btn btn-outline btn-lg">
+            <i data-lucide="sparkles"></i> Explore Prices
+          </a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <strong data-count="18500" data-suffix="+">0</strong>
+            <span>Patients Cared For</span>
+          </div>
+          <div>
+            <strong data-count="15" data-suffix=" min">0</strong>
+            <span>Avg. Wait Time</span>
+          </div>
+          <div>
+            <strong data-count="99" data-suffix="%">0</strong>
+            <span>Satisfaction Score</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glass Bento Live Card -->
+      <div class="bento-hero-card" data-aos="fade-left" data-aos-delay="100">
+        <div class="bento-hero-head">
+          <div>
+            <span class="badge badge-success"><span class="live-dot"></span> Live Clinic Queue</span>
+            <h3 style="margin-top:10px; font-size:1.25rem;">On-Duty Specialists</h3>
+          </div>
+          <div class="icon-box" style="margin:0;"><i data-lucide="activity"></i></div>
+        </div>
+
+        <div id="heroDoctorsPreview" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+        <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:0.84rem; color:var(--ink-muted);">Instant lab &amp; X-ray results</span>
+          <a href="services.html" class="btn btn-ghost btn-sm">See All Services <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bento Feature Grid -->
+  <section class="section-sm section-alt">
+    <div class="container bento-grid">
+      <div class="card bento-span-7" style="background:linear-gradient(135deg, rgba(238, 242, 255, 0.72) 0%, rgba(255, 255, 255, 0.36) 100%);" data-aos="fade-up">
+        <div class="icon-box"><i data-lucide="zap"></i></div>
+        <h3 style="font-size:1.35rem; margin-bottom:8px;">60-Second Online Booking &amp; Zero Hidden Fees</h3>
+        <p style="color:var(--ink-muted);">Know the exact flat-rate price of your consultation, blood panel, or ECG before you step through the door. Walk-ins are always welcome.</p>
+      </div>
+      <div class="card bento-span-5" data-aos="fade-up" data-aos-delay="80">
+        <div class="icon-box mint"><i data-lucide="shield-check"></i></div>
+        <h3 style="font-size:1.25rem; margin-bottom:8px;">Unified Digital EMR</h3>
+        <p style="color:var(--ink-muted);">Every doctor sees your vitals, allergies, and prescriptions in real time.</p>
+      </div>
+      <div class="card bento-span-4" data-aos="fade-up">
+        <div class="icon-box amber"><i data-lucide="microscope"></i></div>
+        <h3>On-Site Diagnostics</h3>
+        <p style="color:var(--ink-muted); font-size:0.92rem; margin-top:6px;">Same-day CBC, metabolic panels, and low-dose digital X-ray.</p>
+      </div>
+      <div class="card bento-span-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="icon-box"><i data-lucide="baby"></i></div>
+        <h3>Family &amp; Pediatrics</h3>
+        <p style="color:var(--ink-muted); font-size:0.92rem; margin-top:6px;">Dedicated child-friendly wing with same-day sick visits.</p>
+      </div>
+      <div class="card bento-span-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="icon-box mint"><i data-lucide="ambulance"></i></div>
+        <h3>24/7 Urgent Care</h3>
+        <p style="color:var(--ink-muted); font-size:0.92rem; margin-top:6px;">24 observation beds staffed round-the-clock by ER physicians.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Services + Prices -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header centered" data-aos="fade-up">
+        <span class="badge badge-primary">Transparent Pricing</span>
+        <h2>Popular Visits &amp; Diagnostics</h2>
+        <p>Clear upfront pricing for every stage of life. Click any service to book instantly.</p>
+      </div>
+
+      <div class="grid-3" id="featuredServicesGrid"></div>
+
+      <div style="text-align:center; margin-top:40px;">
+        <a href="services.html" class="btn btn-dark btn-lg">
+          View All 10+ Services &amp; Prices <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Obsidian Doctor Portal Banner -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="card" style="background:radial-gradient(circle at 85% 20%, rgba(79, 70, 229, 0.38), transparent 50%), linear-gradient(135deg, rgba(24, 24, 27, 0.84), rgba(9, 9, 11, 0.74)); backdrop-filter:blur(28px) saturate(185%); border:1px solid rgba(255,255,255,0.18); box-shadow:inset 0 1.5px 1px rgba(255,255,255,0.22), 0 24px 50px -12px rgba(9,9,11,0.35); color:#ffffff; padding:44px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px;" data-aos="zoom-in">
+        <div style="max-width:600px;">
+          <span class="badge" style="background:rgba(255,255,255,0.12); color:#c7d2fe;">Physician Command Center</span>
+          <h2 style="color:#ffffff; margin:14px 0 10px;">Doctor Portal, Analytics &amp; Patient EMR</h2>
+          <p style="color:#a1a1aa;">Sign in to track live clinic analytics, update patient vitals and prescriptions, manage website bookings, and access point-of-care medical references.</p>
+        </div>
+        <a href="login.html" class="btn btn-primary btn-lg" data-portal-btn>
+          <i data-lucide="lock-open"></i> Open Doctor Portal
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="badge badge-success">Patient Reviews</span>
+        <h2>Loved by Local Families</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <p style="color:var(--ink-muted);">"Booked a same-day cardiology ECG and saw Dr. Vance within 15 minutes. Knowing the exact \$145 fee upfront made the whole experience stress-free."</p>
+          <div style="margin-top:18px; font-weight:600; font-size:0.9rem;">Marcus T. <span style="color:var(--ink-subtle); font-weight:400;">— Cardiology</span></div>
+        </div>
+        <div class="card">
+          <p style="color:var(--ink-muted);">"The cleanest, calmest clinic we have ever visited. Dr. Priya Nair was amazing with our daughter and lab results arrived the same afternoon."</p>
+          <div style="margin-top:18px; font-weight:600; font-size:0.9rem;">Ananya P. <span style="color:var(--ink-subtle); font-weight:400;">— Pediatrics</span></div>
+        </div>
+        <div class="card">
+          <p style="color:var(--ink-muted);">"Brought my dad in at 10 PM for urgent IV hydration. Fast triage, transparent billing, and genuinely compassionate doctors."</p>
+          <div style="margin-top:18px; font-weight:600; font-size:0.9rem;">Rachel D. <span style="color:var(--ink-subtle); font-weight:400;">— Urgent Care</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#ffffff; margin-bottom:14px;">
+            <div class="brand-icon"><i data-lucide="heart-pulse"></i></div>
+            <span>CarePulse<small style="color:#a1a1aa;">Family Clinic &amp; Hospital</small></span>
+          </div>
+          <p style="font-size:0.9rem;">A modern 24-bed community clinic &amp; hospital built for fast, compassionate, transparent healthcare.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Doctors</a></li>
+            <li><a href="services.html">Services &amp; Prices</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Doctor Portal</h4>
+          <ul>
+            <li><a href="login.html">Doctor Sign In</a></li>
+            <li><a href="admin.html">Analytics Dashboard</a></li>
+            <li><a href="#" onclick="openBookingModal(); return false;">Book Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit Us</h4>
+          <ul>
+            <li>420 Oakridge Medical Ave</li>
+            <li>Main Desk: (555) 800-CARE</li>
+            <li>24/7 ER: (555) 911-2400</li>
+            <li>hello@carepulse.org</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CarePulse Family Clinic &amp; Hospital.</span>
+        <span>Modern Clinic &amp; EMR Demo</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3>Book an Appointment</h3>
+          <small style="color:var(--ink-subtle);">Syncs directly with the Doctor Portal</small>
+        </div>
+        <button class="modal-close" onclick="closeBookingModal()"><i data-lucide="x"></i></button>
+      </div>
+      <form onsubmit="handleBookingSubmit(event)" class="form-grid">
+        <div class="form-group">
+          <label>Patient Full Name *</label>
+          <input type="text" name="patientName" class="form-control" placeholder="e.g. Jordan Lee" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" name="phone" class="form-control" placeholder="(555) 123-4567" required />
+        </div>
+        <div class="form-group full">
+          <label>Select Service *</label>
+          <select name="service" id="bookService" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="date" name="date" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Preferred Time *</label>
+          <select name="time" class="form-control">
+            <option>09:00 AM</option>
+            <option>10:30 AM</option>
+            <option>12:00 PM</option>
+            <option>02:30 PM</option>
+            <option>04:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Symptoms / Notes (Optional)</label>
+          <textarea name="notes" rows="3" class="form-control" placeholder="Briefly describe your reason for visit..."></textarea>
+        </div>
+        <div class="form-group full" style="margin-top:6px;">
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+            <i data-lucide="check-circle"></i> Confirm Appointment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const docWrap = document.getElementById('heroDoctorsPreview');
+      if (docWrap) {
+        docWrap.innerHTML = DOCTORS_LIST.slice(0, 3).map(d => `
+          <div class="doctor-row">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:40px; height:40px; border-radius:12px; background:var(--primary-soft); color:var(--primary); display:grid; place-items:center; font-weight:700; font-size:0.85rem;">${d.initials}</div>
+              <div>
+                <strong style="font-size:0.92rem; display:block;">${d.name}</strong>
+                <small style="color:var(--ink-subtle); font-size:0.78rem;">${d.role}</small>
+              </div>
+            </div>
+            <span class="badge badge-success">Available</span>
+          </div>
+        `).join('');
+      }
+
+      const srvWrap = document.getElementById('featuredServicesGrid');
+      if (srvWrap) {
+        srvWrap.innerHTML = SERVICES_CATALOG.filter(s => s.popular).slice(0, 6).map(s => `
+          <div class="card service-card" data-aos="fade-up">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span class="badge badge-primary">${s.category}</span>
+                <span style="font-size:0.8rem; color:var(--ink-subtle);">${s.duration}</span>
+              </div>
+              <h3 style="font-size:1.15rem; margin-bottom:8px;">${s.name}</h3>
+              <p style="font-size:0.9rem; color:var(--ink-muted);">${s.description}</p>
+            </div>
+            <div class="service-price-row">
+              <div class="price-tag">\$${s.price} <small>/ visit</small></div>
+              <button class="btn btn-outline btn-sm" onclick="openBookingModal('${s.name.replace(/'/g, "\\'")}')">Book Now</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const select = document.getElementById('bookService');
+      if (select) {
+        select.innerHTML = SERVICES_CATALOG.map(s => `<option value="${s.name}">${s.name} (\$${s.price})</option>`).join('');
+      }
+    });
+  </script>
+</body>
+</html>
