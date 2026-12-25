@@ -8,13 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
     window.lucide.createIcons();
   }
 
-  // Initialize AOS animations if loaded
+  // Initialize AOS animations if loaded (disabled on mobile for 60fps scroll)
   if (window.AOS) {
     window.AOS.init({
-      duration: 650,
+      duration: 600,
       once: true,
       offset: 40,
-      easing: 'ease-out-cubic'
+      easing: 'ease-out-cubic',
+      disable: () => window.innerWidth < 768
     });
   }
 

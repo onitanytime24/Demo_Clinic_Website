@@ -111,10 +111,11 @@ body {
     radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.14), transparent 38%),
     radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.1), transparent 42%),
     var(--bg);
-  background-attachment: fixed;
   color: var(--ink);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
   overflow-x: hidden;
 }
 
@@ -993,8 +994,78 @@ button, input, select, textarea {
 }
 
 @media (max-width: 768px) {
+  /* Performance: reduce heavy multi-layer GPU blurs on mobile for 60fps smooth scrolling */
+  .liquid-orb {
+    animation: none;
+    filter: blur(45px);
+    opacity: 0.38;
+  }
+  .card,
+  .bento-hero-card,
+  .doctor-row,
+  .hero-metrics > div,
+  .filter-pills,
+  .badge {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.88);
+  }
+  .card:hover,
+  .doctor-row:hover {
+    transform: none;
+  }
+
+  /* Compact Mobile Top Bar */
+  .top-bar {
+    padding: 6px 0;
+    font-size: 0.74rem;
+  }
+  .top-bar-inner {
+    justify-content: center;
+    gap: 8px;
+  }
+  .top-bar-group:first-child {
+    display: none;
+  }
+
+  /* Clean Mobile Container & Spacing */
+  .container {
+    padding: 0 16px;
+  }
+  .section {
+    padding: 52px 0;
+  }
+  .section-sm {
+    padding: 36px 0;
+  }
+  .page-hero {
+    padding: 48px 0 40px;
+  }
+
+  /* Mobile Glass Navbar */
   .navbar {
-    border-radius: 20px;
+    top: 8px;
+    width: calc(100% - 16px);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .nav-inner {
+    height: 58px;
+    padding: 0 6px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 1.05rem;
+    gap: 9px;
+  }
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .brand span small {
+    display: none;
   }
   .nav-links,
   .nav-actions .btn-outline {
@@ -1003,27 +1074,67 @@ button, input, select, textarea {
   .nav-links.mobile-open {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     position: absolute;
-    top: 74px;
+    top: 66px;
     left: 0;
     right: 0;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(24px);
-    border-radius: 20px;
-    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 18px;
+    padding: 12px;
+    gap: 4px;
     border: var(--glass-border);
     box-shadow: var(--shadow-md);
+  }
+  .nav-links.mobile-open a {
+    padding: 10px 14px;
+    text-align: left;
   }
   .mobile-toggle {
     display: inline-flex;
   }
-  .hero-grid,
+
+  /* Mobile Hero & Cards */
+  .hero {
+    padding: 36px 0 48px;
+  }
+  .hero-grid {
+    gap: 28px;
+  }
+  .hero-cta .btn {
+    width: 100%;
+  }
+  .hero-metrics {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .hero-metrics > div {
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .hero-metrics strong {
+    font-size: 1.2rem;
+  }
+  .hero-metrics span {
+    font-size: 0.72rem;
+  }
+  .card,
+  .bento-hero-card {
+    padding: 20px;
+    border-radius: 20px;
+  }
   .grid-3,
   .grid-4,
   .grid-2,
   .form-grid,
-  .footer-grid,
-  .hero-metrics {
+  .footer-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .filter-pills {
+    border-radius: 16px;
+    width: 100%;
   }
 }
