@@ -206,6 +206,10 @@
   margin-bottom: 20px;
 }
 
+.charts-grid.two-col {
+  grid-template-columns: 1fr 1fr;
+}
+
 .chart-card {
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
@@ -377,7 +381,8 @@ tbody tr:hover {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .charts-grid {
+  .charts-grid,
+  .charts-grid.two-col {
     grid-template-columns: 1fr;
   }
 }

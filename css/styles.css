@@ -29,20 +29,21 @@
   --rose: #f43f5e;
   --rose-soft: rgba(244, 63, 94, 0.12);
 
-  /* Boosted iOS Liquid Glass Tokens */
-  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 55%, rgba(255, 255, 255, 0.42) 100%);
-  --glass-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(255, 255, 255, 0.58) 100%);
+  /* True Refractive iOS Liquid Glass Tokens (lets purple/blue/mint bleed through) */
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.16) 55%, rgba(255, 255, 255, 0.28) 100%);
+  --glass-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.26) 55%, rgba(255, 255, 255, 0.42) 100%);
+  --glass-nav: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%);
   --glass-dark-bg: linear-gradient(135deg, rgba(24, 24, 27, 0.66) 0%, rgba(9, 9, 11, 0.52) 100%);
-  --glass-blur: blur(32px) saturate(210%);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.78);
+  --glass-blur: blur(28px) saturate(220%);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.62);
   --glass-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 3px rgba(79, 70, 229, 0.08),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 3px rgba(79, 70, 229, 0.1),
     0 16px 40px -10px rgba(15, 23, 42, 0.12);
   --glass-shadow-hover:
-    inset 0 2px 2px rgba(255, 255, 255, 1),
-    inset 0 -1px 3px rgba(79, 70, 229, 0.12),
-    0 24px 52px -12px rgba(79, 70, 229, 0.22);
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 3px rgba(79, 70, 229, 0.14),
+    0 24px 52px -12px rgba(79, 70, 229, 0.24);
 
   --border: rgba(15, 23, 42, 0.08);
   --border-strong: rgba(15, 23, 42, 0.14);
@@ -114,9 +115,7 @@ body {
   color: var(--ink);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5 {
@@ -198,16 +197,16 @@ button, input, select, textarea {
   max-width: calc(var(--max-width) - 16px);
   width: calc(100% - 24px);
   border-radius: var(--radius-pill);
-  background: var(--glass-bg);
+  background: var(--glass-nav);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border: var(--glass-border);
+  border: 1px solid rgba(79, 70, 229, 0.2);
   box-shadow: var(--glass-shadow);
   transition: var(--transition);
 }
 
 .navbar.scrolled {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.7) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.18) 100%);
   box-shadow: var(--glass-shadow-hover);
 }
 
@@ -254,11 +253,13 @@ button, input, select, textarea {
   align-items: center;
   gap: 4px;
   list-style: none;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.26);
   padding: 4px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(79, 70, 229, 0.22);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    0 2px 10px rgba(79, 70, 229, 0.08);
 }
 
 .nav-links a {
@@ -276,10 +277,11 @@ button, input, select, textarea {
 }
 
 .nav-links a.active {
-  color: var(--ink);
-  background: #ffffff;
+  color: var(--primary);
+  background: rgba(255, 255, 255, 0.9);
   font-weight: 600;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+  border: 1px solid rgba(79, 70, 229, 0.18);
+  box-shadow: 0 2px 10px rgba(79, 70, 229, 0.12), inset 0 1px 0 #ffffff;
 }
 
 .nav-actions {
@@ -979,6 +981,10 @@ button, input, select, textarea {
   color: #71717a;
 }
 
+.nav-links .mobile-only-link {
+  display: none;
+}
+
 @media (max-width: 992px) {
   .hero-grid,
   .grid-4,
@@ -994,38 +1000,23 @@ button, input, select, textarea {
 }
 
 @media (max-width: 768px) {
-  /* Performance: reduce heavy multi-layer GPU blurs on mobile for 60fps smooth scrolling */
+  /* Performance: keep refractive glass on navbar, pills & modals; lighten heavy multi-card blurs */
   .liquid-orb {
     animation: none;
     filter: blur(45px);
-    opacity: 0.38;
+    opacity: 0.42;
   }
   .card,
   .bento-hero-card,
   .doctor-row,
-  .hero-metrics > div,
-  .filter-pills,
-  .badge {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(255, 255, 255, 0.88);
+  .hero-metrics > div {
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    background: rgba(255, 255, 255, 0.52);
   }
   .card:hover,
   .doctor-row:hover {
     transform: none;
-  }
-
-  /* Compact Mobile Top Bar */
-  .top-bar {
-    padding: 6px 0;
-    font-size: 0.74rem;
-  }
-  .top-bar-inner {
-    justify-content: center;
-    gap: 8px;
-  }
-  .top-bar-group:first-child {
-    display: none;
   }
 
   /* Clean Mobile Container & Spacing */
@@ -1046,9 +1037,10 @@ button, input, select, textarea {
   .navbar {
     top: 8px;
     width: calc(100% - 16px);
-    border-radius: 18px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(20px) saturate(210%);
+    -webkit-backdrop-filter: blur(20px) saturate(210%);
   }
   .nav-inner {
     height: 58px;
@@ -1079,43 +1071,50 @@ button, input, select, textarea {
     top: 66px;
     left: 0;
     right: 0;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(26px) saturate(220%);
+    -webkit-backdrop-filter: blur(26px) saturate(220%);
+    border-radius: 20px;
     padding: 12px;
     gap: 4px;
-    border: var(--glass-border);
-    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: var(--glass-shadow);
   }
   .nav-links.mobile-open a {
     padding: 10px 14px;
     text-align: left;
   }
+  .nav-links.mobile-open .mobile-only-link {
+    display: block;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
+  }
   .mobile-toggle {
     display: inline-flex;
   }
 
-  /* Mobile Hero & Cards */
+  /* Mobile Hero & Cards (Stack hero-grid cleanly to 1 column!) */
   .hero {
-    padding: 36px 0 48px;
+    padding: 32px 0 48px;
   }
   .hero-grid {
+    grid-template-columns: 1fr;
     gap: 28px;
   }
   .hero-cta .btn {
     width: 100%;
   }
   .hero-metrics {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
   .hero-metrics > div {
-    padding: 12px 10px;
+    padding: 12px 8px;
     text-align: center;
   }
   .hero-metrics strong {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
   }
   .hero-metrics span {
     font-size: 0.72rem;
@@ -1134,7 +1133,21 @@ button, input, select, textarea {
     gap: 16px;
   }
   .filter-pills {
-    border-radius: 16px;
+    border-radius: 18px;
     width: 100%;
+    backdrop-filter: blur(20px) saturate(200%);
+    -webkit-backdrop-filter: blur(20px) saturate(200%);
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Keep modals 100% inside mobile viewport */
+  .modal-backdrop {
+    padding: 12px;
+  }
+  .modal-dialog {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 16px;
+    border-radius: 22px;
   }
 }
